@@ -85,7 +85,7 @@ When it finishes you’ll see:
 * **AssetsBucketName**  S3 bucket for static files
 
 Like this 
-![alt text](image-15.png)
+![alt text](images/image-15.png)
 
 
 
@@ -94,7 +94,7 @@ Like this
 ```powershell
 cdk destroy -a "python app.py"
 ```
-![alt text](image-16.png)
+![alt text](images/image-16.png)
 
 ## Evaluation Criteria
 
@@ -120,50 +120,50 @@ cdk destroy -a "python app.py"
 
 
 # VPC
-![alt text](image.png)
+![alt text](images/image.png)
 
 # Subnets 2-public and 2 private 
-![alt text](image-1.png)
+![alt text](images/image-1.png)
 
 # Availability Zones are east-1a, and east-1b
 Requirement and a good practice for availability.
-![alt text](image-11.png)
+![alt text](images/image-11.png)
 
 # Ec2 instances 
-![alt text](image-2.png)
+![alt text](images/image-2.png)
 
 # AutoScaling Groups
 Min and Max limit are set with max to 4 and a pillar for better availability. 
-![alt text](image-3.png)
+![alt text](images/image-3.png)
 
 # LoadBalancer 
-![alt text](image-4.png)
+![alt text](images/image-4.png)
 
 # SecurityGroup: inbound has 443 and port 80 opened. 
 Only http and https ports are opened for traffic. 
-![alt text](image-5.png)
+![alt text](images/image-5.png)
 
  OutBound has All traffic allowed
-![alt text](image-6.png)
+![alt text](images/image-6.png)
 
 # Managed Tags
 The tags has been added to the instanes and the cluster to estimate the budget and isolation between resources as a best practice.
-![alt text](image-7.png)
-![alt text](image-8.png)
+![alt text](images/image-7.png)
+![alt text](images/image-8.png)
 
 # CloudWatch Monitoring 
-![alt text](image-9.png)
+![alt text](images/image-9.png)
 
 # Ecs Cluster 
-![alt text](image-12.png)
+![alt text](images/image-12.png)
 
 # Ecs Cluster Tasks
-![alt text](image-13.png)
+![alt text](images/image-13.png)
 
 # Ecs Cluster Monitoring
 The default moniroting of the ecs cluster is displayed below which shows the cpu utilization etc
-![alt text](image-14.png)
+![alt text](images/image-14.png)
 
 # WebPage View 
 The simple nginx application with the default view 
-![alt text](image-10.png)
+![alt text](images/image-10.png)
