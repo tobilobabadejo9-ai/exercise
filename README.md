@@ -2,10 +2,11 @@
 
 # AWS CDK Web Application Infrastructure
 
-This project is built with **AWS CDK (Python)** and provisions a complete web application infrastructure on AWS. The goal was to design something realistic, secure, and scalable while still being simple enough to understand.
+This project is built with AWS CDK (Python) and provisions a complete web application infrastructure on AWS focued on scalability, security and avalability. The goal was to design something realistic, secure, and scalable while still being simple enough to understand.
 
-The stack brings together networking, compute, load balancing, storage, logging, and (optionally) a managed database.
-
+Scalability: Using Auto-Scaling group
+Availability: Using multi-az
+Security: Using secret manager
 ---
 
 ## How the Stack Was Built
@@ -18,18 +19,14 @@ The stack follows a layered approach:
 * **Application layer**: a simple NGINX container running as ECS tasks. Tasks publish logs to CloudWatch.
 * **Edge layer**: an Application Load Balancer routes external traffic into the ECS service. It supports both HTTP and HTTPS (if an ACM certificate ARN is provided).
 * **Storage**: a private, versioned, SSL-enforced S3 bucket for static assets.
-* **Database (optional)**: an RDS PostgreSQL instance that runs in the private subnets, fully encrypted and locked down to only accept traffic from ECS hosts.
+* **Database**: an RDS PostgreSQL instance that runs in the private subnets, fully encrypted and locked down to only accept traffic from ECS hosts.
 
 ---
 
 ## Code Structure and How CDK Works
 
-* **`app.py`** is the entry point. It instantiates the `WebAppStack` defined in the `infra/` folder.
-* **`infra/webapp_stack.py`** is where all resources are defined. It’s written in sections so it’s easy to follow: VPC → Security → S3 → ECS → ASG →  → ALB → RDS → Outputs.
-
-CDK takes this Python code and synthesizes it into a CloudFormation template. When you run `cdk deploy`, that template is submitted to CloudFormation, which then provisions the resources in your AWS account.
-
-This means the Python code is not just describing the infrastructure, it *is* the infrastructure.
+* **app.py** is the entry point. It instantiates the WebAppStack defined in the infra/ folder. It is empty but present for the sake of requirement (modularity).
+* **infra/webapp_stack.py** is where all resources are defined.
 
 ---
 
