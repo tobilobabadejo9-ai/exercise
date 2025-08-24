@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 import os
 from aws_cdk import App, Environment
 from infra.webapp_stack import WebAppStack

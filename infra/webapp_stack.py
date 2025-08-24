@@ -27,9 +27,7 @@ class WebAppStack(Stack):
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
-        # -----------------
         # VPC (2 AZs)
-        # -----------------
         vpc = ec2.Vpc(
             self,
             "Vpc",
@@ -49,9 +47,7 @@ class WebAppStack(Stack):
             ],
         )
 
-        # -----------------
         # Security Groups
-        # -----------------
         alb_sg = ec2.SecurityGroup(
             self,
             "AlbSG",
@@ -69,14 +65,11 @@ class WebAppStack(Stack):
             description="ECS hosts security group",
             allow_all_outbound=True,
         )
-        # Dynamic host ports used by ECS tasks on EC2 (bridge mode)
         instances_sg.add_ingress_rule(
             alb_sg, ec2.Port.tcp_range(32768, 65535), "Allow ALB to reach dynamic host ports"
         )
 
-        # -----------------
         # S3 Bucket (private)
-        # -----------------
         bucket = s3.Bucket(
             self,
             "AssetsBucket",
@@ -86,9 +79,7 @@ class WebAppStack(Stack):
             versioned=True,
         )
 
-        # -----------------
         # ECS Cluster (EC2)
-        # -----------------
         cluster = ecs.Cluster(self, "Cluster", vpc=vpc)
 
         # IAM role for EC2 instances (ECS hosts)
@@ -113,15 +104,13 @@ class WebAppStack(Stack):
             'echo "ECS_ENABLE_CONTAINER_METADATA=true" >> /etc/ecs/ecs.config',
         )
 
-        # -----------------
         # Auto Scaling Group via Launch Template (use ec2.LaunchTemplate)
-        # -----------------
         lt = ec2.LaunchTemplate(
             self,
             "EcsLt",
             machine_image=ecs.EcsOptimizedImage.amazon_linux2(),
             instance_type=ec2.InstanceType("t3.small"),
-            role=instance_role,                # attaches instance profile
+            role=instance_role,                
             security_group=instances_sg,
             user_data=user_data,
             detailed_monitoring=True,
@@ -135,7 +124,7 @@ class WebAppStack(Stack):
             min_capacity=2,
             max_capacity=4,
             desired_capacity=2,
-            launch_template=lt,  # use Launch Template (no LaunchConfiguration)
+            launch_template=lt, 
         )
 
         capacity_provider = ecs.AsgCapacityProvider(
@@ -146,9 +135,8 @@ class WebAppStack(Stack):
         )
         cluster.add_asg_capacity_provider(capacity_provider)
 
-        # -----------------
+
         # Task Definition & Service
-        # -----------------
         log_group = logs.LogGroup(self, "AppLogs", retention=logs.RetentionDays.ONE_WEEK)
 
         execution_role = iam.Role(
@@ -167,7 +155,7 @@ class WebAppStack(Stack):
             "AppTaskRole",
             assumed_by=iam.ServicePrincipal("ecs-tasks.amazonaws.com"),
         )
-        # Least-privilege read access for the app to its bucket (adjust if write is needed)
+        # Least-privilege read access 
         bucket.grant_read(task_role)
 
         task_def = ecs.Ec2TaskDefinition(
@@ -185,7 +173,7 @@ class WebAppStack(Stack):
             memory_reservation_mib=128,
         )
         container.add_port_mappings(
-            ecs.PortMapping(container_port=80)  # hostPort=0 (dynamic)
+            ecs.PortMapping(container_port=80)  
         )
 
         service = ecs.Ec2Service(
@@ -200,10 +188,7 @@ class WebAppStack(Stack):
                 ecs.PlacementStrategy.packed_by_memory(),
             ],
         )
-
-        # -----------------
         # Application Load Balancer
-        # -----------------
         alb = elbv2.ApplicationLoadBalancer(
             self,
             "Alb",
@@ -264,13 +249,12 @@ class WebAppStack(Stack):
                 default_action=elbv2.ListenerAction.forward([tg]),
             )
 
-        # -----------------
+
         # Optional RDS (PostgreSQL)
-        # -----------------
+
         db_endpoint = None
         if enable_rds:
             db_sg = ec2.SecurityGroup(self, "DbSG", vpc=vpc, description="RDS SG")
-            # Allow connections from ECS hosts (bridge mode => source is instance ENI)
             db_sg.add_ingress_rule(
                 instances_sg, ec2.Port.tcp(5432), "PostgreSQL from ECS hosts"
             )
@@ -298,10 +282,7 @@ class WebAppStack(Stack):
                 credentials=rds.Credentials.from_generated_secret("postgres"),  # Secrets Manager
             )
             db_endpoint = db.instance_endpoint.hostname
-
-        # -----------------
         # Outputs
-        # -----------------
         CfnOutput(self, "AlbDnsName", value=alb.load_balancer_dns_name)
         CfnOutput(self, "AssetsBucketName", value=bucket.bucket_name)
         if db_endpoint:

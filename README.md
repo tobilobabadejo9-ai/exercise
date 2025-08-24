@@ -25,7 +25,7 @@ The stack follows a layered approach:
 ## Code Structure and How CDK Works
 
 * **`app.py`** is the entry point. It instantiates the `WebAppStack` defined in the `infra/` folder.
-* **`infra/webapp_stack.py`** is where all resources are defined. It’s written in sections so it’s easy to follow: VPC → Security → S3 → ECS → ASG → Service → ALB → RDS → Outputs.
+* **`infra/webapp_stack.py`** is where all resources are defined. It’s written in sections so it’s easy to follow: VPC → Security → S3 → ECS → ASG →  → ALB → RDS → Outputs.
 
 CDK takes this Python code and synthesizes it into a CloudFormation template. When you run `cdk deploy`, that template is submitted to CloudFormation, which then provisions the resources in your AWS account.
 
