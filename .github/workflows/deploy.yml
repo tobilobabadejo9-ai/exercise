@@ -1,47 +1,49 @@
-name: cdk-deploy
 
-on:
-  push:
-    branches: [ "main" ]
-  workflow_dispatch:
+# Future-Work
+# name: cdk-deploy
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
+# on:
+#   push:
+#     branches: [ "main" ]
+#   workflow_dispatch:
 
-    permissions:
-      id-token: write
-      contents: read
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+#     permissions:
+#       id-token: write
+#       contents: read
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+#       - name: Setup Python
+#         uses: actions/setup-python@v5
+#         with:
+#           python-version: "3.11"
 
-      - name: Install CDK and deps
-        run: |
-          npm install -g aws-cdk@2
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+#       - name: Setup Node
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: "20"
 
-      - name: Configure AWS creds
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-region: ${{ secrets.AWS_REGION }}
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          role-session-name: GitHubActionsCDKSession
+#       - name: Install CDK and deps
+#         run: |
+#           npm install -g aws-cdk@2
+#           python -m pip install --upgrade pip
+#           pip install -r requirements.txt
 
-      - name: CDK Synth
-        run: cdk synth
+#       - name: Configure AWS creds
+#         uses: aws-actions/configure-aws-credentials@v4
+#         with:
+#           aws-region: ${{ secrets.AWS_REGION }}
+#           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+#           role-session-name: GitHubActionsCDKSession
 
-      - name: CDK Deploy
-        run: cdk deploy --require-approval never
+#       - name: CDK Synth
+#         run: cdk synth
+
+#       - name: CDK Deploy
+#         run: cdk deploy --require-approval never
